@@ -254,16 +254,6 @@ void Array<T, N>::swap(Array& other) noexcept {
 }
 
 template<typename T, std::uint32_t N> requires (N > 0)
-typename Array<T, N>::iterator Array<T, N>::begin() {
-    return iterator{_value};
-}
-
-template<typename T, std::uint32_t N> requires (N > 0)
-typename Array<T, N>::iterator Array<T, N>::end() {
-    return iterator{_value + N};
-}
-
-template<typename T, std::uint32_t N> requires (N > 0)
 template<std::ranges::input_range R> requires (stdr::forward_range<R> || stdr::sized_range<R>)
 void Array<T, N>::insert_range_bulk(R&& range, std::uint32_t index) {
     if (index >= N) {
@@ -343,12 +333,6 @@ Array<T, N>::iterator operator-(const typename Array<T, N>::iterator&           
     auto result = it;
     result      -= offset;
     return result;
-}
-
-template<typename T, std::uint32_t N>
-Array<T, N>::iterator::difference_type operator-(const typename Array<T, N>::iterator& lit,
-                                                 const typename Array<T, N>::iterator& rit) {
-    return rit._point - lit._point;
 }
 
 }
