@@ -254,67 +254,6 @@ void Array<T, N>::swap(Array& other) noexcept {
 }
 
 template<typename T, std::uint32_t N> requires (N > 0)
-Array<T, N>::iterator::iterator() : _pointer{nullptr} {
-}
-
-template<typename T, std::uint32_t N> requires (N > 0)
-Array<T, N>::iterator::iterator(pointer ptr) : _pointer{ptr} {
-}
-
-template<typename T, std::uint32_t N> requires (N > 0)
-Array<T, N>::iterator& Array<T, N>::iterator::operator++() {
-    ++_pointer;
-    return *this;
-}
-
-template<typename T, std::uint32_t N> requires (N > 0)
-Array<T, N>::iterator Array<T, N>::iterator::operator++(int) {
-    iterator temp = *this;
-    ++_pointer;
-    return temp;
-}
-
-template<typename T, std::uint32_t N> requires (N > 0)
-Array<T, N>::iterator& Array<T, N>::iterator::operator--() {
-    --_pointer;
-    return *this;
-}
-
-template<typename T, std::uint32_t N> requires (N > 0)
-Array<T, N>::iterator Array<T, N>::iterator::operator--(int) {
-    iterator temp = *this;
-    --_pointer;
-    return temp;
-}
-
-template<typename T, std::uint32_t N> requires (N > 0)
-Array<T, N>::iterator::reference Array<T, N>::iterator::operator*() {
-    return *_pointer;
-}
-
-template<typename T, std::uint32_t N> requires (N > 0)
-Array<T, N>::iterator::reference Array<T, N>::iterator::operator->() {
-    return *_pointer;
-}
-
-template<typename T, std::uint32_t N> requires (N > 0)
-Array<T, N>::iterator& Array<T, N>::iterator::operator+=(difference_type offset) {
-    _pointer += offset;
-    return *this;
-}
-
-template<typename T, std::uint32_t N> requires (N > 0)
-Array<T, N>::iterator& Array<T, N>::iterator::operator-=(difference_type offset) {
-    _pointer -= offset;
-    return *this;
-}
-
-template<typename T, std::uint32_t N> requires (N > 0)
-Array<T, N>::iterator& Array<T, N>::iterator::operator[](difference_type offset) {
-    return *(_pointer + offset);
-}
-
-template<typename T, std::uint32_t N> requires (N > 0)
 typename Array<T, N>::iterator Array<T, N>::begin() {
     return iterator{_value};
 }
